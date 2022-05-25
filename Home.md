@@ -14,7 +14,7 @@ This fork implements the following improvements:
 - Custom filtering
 
 # Filtering example:
-
+```xml
 <ManagementAgent Name="ad">
 	  <FilterForDisconnectionRule ObjectType="person"">
 			<Conditions Operator="And">
@@ -22,8 +22,10 @@ This fork implements the following improvements:
 			</Conditions>
 	  </FilterForDisconnectionRule>
 </ManagementAgent>
+```
                                                                                                                 
 # Deprovision example:
+```xml
 <ManagementAgent Name="ad">
     <DeprovisionRule Name="DisableAndFlagDeletedAccount" Action="Disconnect">
 		<Option xsi:type="SetAttributeDeprovisionOption" Name="MarkAsDeleted" Attribute="description" Message="Account disabled by MIM" />
@@ -31,3 +33,4 @@ This fork implements the following improvements:
 		<Option xsi:type="MoveObjectDeprovisionOption" Name="MoveToNewOU" NewContainer="OU=Disabled users,DC=ad2,DC=local" />
 	</DeprovisionRule>
 </ManagementAgent>
+```
