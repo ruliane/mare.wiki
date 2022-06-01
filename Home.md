@@ -27,10 +27,19 @@ This fork implements the following improvements:
 # Deprovision example:
 ```xml
 <ManagementAgent Name="ad">
-    <DeprovisionRule Name="DisableAndFlagDeletedAccount" Action="Disconnect">
+
+	<DeprovisionRule Name="DisableAndFlagDeletedAccount" Action="Disconnect">
+
+		<!-- SetAttributeDeprovisionOption: Sets an attribute -->
 		<Option xsi:type="SetAttributeDeprovisionOption" Name="MarkAsDeleted" Attribute="description" Message="Account disabled by MIM" />
+
+		<!-- FlowRuleDeprovisionOption: Trigger a defined FlowRule. A MV attribute must contain the DN of the CSEntry. -->
 		<Option xsi:type="FlowRuleDeprovisionOption" Name="UserAccountControl" MVAttributeContainingDN="ADDN" />
+
+		<!-- MoveObjectDeprovisionOption: Rewrite DN as following: RDN + NewContainer -->
 		<Option xsi:type="MoveObjectDeprovisionOption" Name="MoveToNewOU" NewContainer="OU=Disabled users,DC=ad2,DC=local" />
+
 	</DeprovisionRule>
+
 </ManagementAgent>
 ```
