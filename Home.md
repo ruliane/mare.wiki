@@ -13,14 +13,39 @@ This fork implements the following improvements:
 - Custom deprovisionning
 - Custom filtering
 
+# Getting attribute from another connector:
+## Concatenate multiple email addresses from two source directories
+```xml
+<ManagementAgent Name="CorporateDirectory">
+	<FlowRule xsi:type="FlowRule" Name="FR_proxyAddresses" Direction="Import">
+		<SourceExpression>
+			<Source xsi:type="Attribute" Name="mail" /> <!-- If no FromOtherConnector is specified, we assume the current one. -->
+			<Source xsi:type="Attribute" Name="mail" FromOtherConnector="LegacyDirectory" />
+			<Source xsi:type="MultiValueAttribute" Name="proxyAddresses" FromOtherConnector="LegacyDirectory" />
+		</SourceExpression>
+		<Target Name="proxyAddresses" ActionOnNullSource="Delete" />
+	</FlowRule>
+</ManagementAgent>
+<ManagementAgent Name="LegacyDirectory">
+	<FlowRule xsi:type="FlowRule" Name="FR_proxyAddresses" Direction="Import">
+		<SourceExpression>
+			<Source xsi:type="Attribute" Name="mail" FromOtherConnector="CorporateDirectory" />
+			<Source xsi:type="Attribute" Name="mail" />
+			<Source xsi:type="MultiValueAttribute" Name="proxyAddresses" />
+		</SourceExpression>
+		<Target Name="proxyAddresses" ActionOnNullSource="Delete" />
+	</FlowRule>
+</ManagementAgent>
+```
+
 # Filtering example:
 ```xml
 <ManagementAgent Name="ad">
-	  <FilterForDisconnectionRule ObjectType="person"">
+	<FilterForDisconnectionRule ObjectType="person"">
 			<Conditions Operator="And">
 				<Condition xsi:type="SourceValueMatch" Source="CSEntry" AttributeName="employeeId" Pattern="^0[0-9]{3}$" />
 			</Conditions>
-	  </FilterForDisconnectionRule>
+	</FilterForDisconnectionRule>
 </ManagementAgent>
 ```
                                                                                                                 
