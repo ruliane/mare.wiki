@@ -68,3 +68,19 @@ This fork implements the following improvements:
 
 </ManagementAgent>
 ```
+
+# Transform : PrefixSuffix example:
+```
+<ManagementAgent Name="CSV" >
+	<FlowRule xsi:type="FlowRule" Name="FR_Group_description" Direction="Import">
+		<SourceExpression>
+			<Source xsi:type="Attribute" Name="ID">
+				<Transforms>
+					<Transform xsi:type="PrefixSuffix" Prefix="CN=" Suffix=",DC=CSV" />
+				</Transforms>
+			</Source>
+		</SourceExpression>
+		<Target Name="distinguishedName" ActionOnNullSource="None" />
+	</FlowRule>
+</ManagementAgent>
+```
