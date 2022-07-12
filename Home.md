@@ -13,7 +13,7 @@ This fork implements the following improvements:
 - Custom deprovisionning
 - Custom filtering
 
-# Getting attribute from another connector:
+# Getting attribute from another connector
 ## Concatenate multiple email addresses from two source directories
 ```xml
 <ManagementAgent Name="CorporateDirectory">
@@ -38,18 +38,51 @@ This fork implements the following improvements:
 </ManagementAgent>
 ```
 
-# Filtering example:
+# Custom filtering
+
+Custom filtering is achieved with the `FilterForDisconnectionRule` tag. It contains `Conditions`, as you can do within `FlowRules`.
+
+## Attributes
+
+`FilterForDisconnectionRule` has two attributes:
+* `ObjectType`: specifies the object class for which you want apply the disconnect rule.
+* `Description`
+
+## Child nodes
+
+`FilterForDisconnectionRule` contains one node:
+* A single [`Conditions`](https://github.com/sorengranfeldt/mare/wiki/Conditions) block.
+
+## Example
+
 ```xml
 <ManagementAgent Name="ad">
-	<FilterForDisconnectionRule ObjectType="person"">
+	<FilterForDisconnectionRule ObjectType="person">
 			<Conditions Operator="And">
 				<Condition xsi:type="SourceValueMatch" Source="CSEntry" AttributeName="employeeId" Pattern="^0[0-9]{3}$" />
 			</Conditions>
 	</FilterForDisconnectionRule>
 </ManagementAgent>
 ```
-                                                                                                                
-# Deprovision example:
+
+# Deprovisionning
+
+## Attributes
+
+Custom actions can be specified when a an object is disconnected.
+`DeprovisionRule` has two attributes:
+* `Name`
+* `Action`: _Disconnect_, _Delete_ or _ExplicitDisconnect_.
+
+## Child nodes
+
+* On or more Option. The options can be of three xsi:type:
+1. SetAttributeDeprovisionOption: _Name_, _Attribute_, _Message_
+2. FlowRuleDeprovisionOption: _Name_, and a mandatory _MVAttributeContainingDN_ specifying a MV attribute in which you need to populate the DN of the CSEntry.
+3. MoveObjectDeprovisionOption: _Name _and _NewContainer_
+
+## Example
+
 ```xml
 <ManagementAgent Name="ad">
 
@@ -69,14 +102,20 @@ This fork implements the following improvements:
 </ManagementAgent>
 ```
 
-# Transform : PrefixSuffix example:
+# Transforms
+The following Transforms have been added to [original FIM.MARE Transforms](https://github.com/sorengranfeldt/mare/wiki/Transforms).
+
+## PrefixSuffix
+Add a static string at the beginning and/or at the end of the attribute.
+
+### Example
 ```
-<ManagementAgent Name="CSV" >
-	<FlowRule xsi:type="FlowRule" Name="FR_Group_description" Direction="Import">
+<ManagementAgent Name="CSVExport" >
+	<FlowRule xsi:type="FlowRule" Name="FR_distinguishedName" Direction="Import">
 		<SourceExpression>
 			<Source xsi:type="Attribute" Name="ID">
 				<Transforms>
-					<Transform xsi:type="PrefixSuffix" Prefix="CN=" Suffix=",DC=CSV" />
+					<Transform xsi:type="PrefixSuffix" Prefix="CN=" Suffix=",DC=localdomain" />
 				</Transforms>
 			</Source>
 		</SourceExpression>
