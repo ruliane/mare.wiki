@@ -14,7 +14,11 @@ This fork implements the following improvements:
 - Custom filtering
 
 # Getting attribute from another connector
-## Concatenate multiple email addresses from two source directories
+## Description
+This fork brings the ability to fetch attributes from multiples Connector Spaces at the same time, and merge them into a single attribute. This is achieved by adding a _FromOtherConnector_ attribute to a [Source](https://github.com/sorengranfeldt/mare/wiki/flow-rule#source-element) element.
+If FromOtherConnector is not specified, the value is read from the current synchronizing connector.
+## Examples
+### Concatenate multiple email addresses from two source directories
 ```xml
 <ManagementAgent Name="CorporateDirectory">
 	<FlowRule xsi:type="FlowRule" Name="FR_proxyAddresses" Direction="Import">
@@ -38,23 +42,43 @@ This fork implements the following improvements:
 </ManagementAgent>
 ```
 
+### List originating connectors
+A value is included only if a connector is present in the specified Connector Space. In the following example, the _description_ attribute will contain the list of CS the MVEntry is originating from.
+```xml
+<ManagementAgent Name="CorporateDirectory">
+	<FlowRule xsi:type="FlowRule" Name="FR_description" Direction="Import">
+		<SourceExpression>
+			<Source xsi:type="Constant" Value="Account present in Corporate directory" />
+			<Source xsi:type="Constant" Value="Account present in Legacy directory" FromOtherConnector="LegacyDirectory" />
+		</SourceExpression>
+		<Target Name="description" ActionOnNullSource="Delete" />
+	</FlowRule>
+</ManagementAgent>
+<ManagementAgent Name="LegacyDirectory">
+	<FlowRule xsi:type="FlowRule" Name="FR_description" Direction="Import">
+		<SourceExpression>
+			<Source xsi:type="Constant" Value="Account present in Corporate directory" FromOtherConnector="CorporateDirectory" />
+			<Source xsi:type="Constant" Value="Account present in Legacy directory" />
+		</SourceExpression>
+		<Target Name="proxyAddresses" ActionOnNullSource="Delete" />
+	</FlowRule>
+</ManagementAgent>
+```
+
 # Custom filtering
 
 Custom filtering is achieved with the `FilterForDisconnectionRule` tag. It contains `Conditions`, as you can do within `FlowRules`.
 
 ## Attributes
-
 `FilterForDisconnectionRule` has two attributes:
 * `ObjectType`: specifies the object class for which you want apply the disconnect rule.
 * `Description`
 
 ## Child nodes
-
 `FilterForDisconnectionRule` contains one node:
 * A single [`Conditions`](https://github.com/sorengranfeldt/mare/wiki/Conditions) block.
 
 ## Example
-
 ```xml
 <ManagementAgent Name="ad">
 	<FilterForDisconnectionRule ObjectType="person">
@@ -68,21 +92,18 @@ Custom filtering is achieved with the `FilterForDisconnectionRule` tag. It conta
 # Deprovisionning
 
 ## Attributes
-
 Custom actions can be specified when a an object is disconnected.
 `DeprovisionRule` has two attributes:
 * `Name`
 * `Action`: _Disconnect_, _Delete_ or _ExplicitDisconnect_.
 
 ## Child nodes
-
 * On or more Option. The options can be of three xsi:type:
 1. SetAttributeDeprovisionOption: _Name_, _Attribute_, _Message_
 2. FlowRuleDeprovisionOption: _Name_, and a mandatory _MVAttributeContainingDN_ specifying a MV attribute in which you need to populate the DN of the CSEntry.
 3. MoveObjectDeprovisionOption: _Name _and _NewContainer_
 
 ## Example
-
 ```xml
 <ManagementAgent Name="ad">
 
@@ -107,7 +128,6 @@ The following Transforms have been added to [original FIM.MARE Transforms](https
 
 ## PrefixSuffix
 Add a static string at the beginning and/or at the end of the attribute.
-
 ### Example
 ```
 <ManagementAgent Name="CSVExport" >
