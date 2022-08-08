@@ -12,7 +12,8 @@ This fork implements the following improvements:
 - Support for multi-valued target attributes
 - Custom deprovisionning
 - Custom filtering (based on conditions, similarly to Transforms)
-- New "Transforms" : PrefixSuffix
+- New "Transforms": PrefixSuffix
+- New "Conditions": IsBitSetCondition and IsBitNotSetCondition
 
 
 # Getting attribute from another connector
@@ -144,4 +145,40 @@ Add a static string at the beginning and/or at the end of the attribute.
 		<Target Name="distinguishedName" ActionOnNullSource="None" />
 	</FlowRule>
 </ManagementAgent>
+```
+# Conditions
+The following Conditions have been added to [original FIM.MARE Conditions](https://github.com/sorengranfeldt/mare/wiki/Conditions).
+
+## IsBitSetCondition
+This condition type can be used to limit the scope of a flow rule to a objects where the specified bit is set to 1.
+The attribute 'AttributeName' holds the name of the attribute to check. The attribute 'BitPosition' holds the position of the bit to check, starting from the right.
+
+### Example
+```
+<FlowRule Name="UserAccountControl" Direction="Export" xsi:type="FlowRule">
+	<Conditions Operator="And">
+		<Condition xsi:type="IsBitNotSetCondition" Source="CSEntry" AttributeName="userAccountControl" BitPosition="2" />
+	</Conditions>
+	<SourceExpression>
+		<Source xsi:type="Constant" Value="Account disabled" />
+	</SourceExpression>
+	<Target Name="Description" ActionOnNullSource="None" />
+</FlowRule>
+```
+
+## IsBitNotSetCondition
+This condition type can be used to limit the scope of a flow rule to a objects where the specified bit is set to 0.
+The attribute 'AttributeName' holds the name of the attribute to check. The attribute 'BitPosition' holds the position of the bit to check, starting from the right.
+
+### Example
+```
+<FlowRule Name="UserAccountControl" Direction="Export" xsi:type="FlowRule">
+	<Conditions Operator="And">
+		<Condition xsi:type="IsBitSetCondition" Source="CSEntry" AttributeName="userAccountControl" BitPosition="2" />
+	</Conditions>
+	<SourceExpression>
+		<Source xsi:type="Constant" Value="Account enabled" />
+	</SourceExpression>
+	<Target Name="Description" ActionOnNullSource="None" />
+</FlowRule>
 ```
