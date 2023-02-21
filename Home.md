@@ -101,7 +101,8 @@ Custom actions can be specified when a an object is disconnected.
 * `Action`: _Disconnect_, _Delete_ or _ExplicitDisconnect_.
 
 ## Child nodes
-* On or more Option. The options can be of three xsi:type:
+* One or more Option.
+The options can be of three xsi:type:
 1. SetAttributeDeprovisionOption: _Name_, _Attribute_, _Message_
 2. FlowRuleDeprovisionOption: _Name_, and a mandatory _MVAttributeContainingDN_ specifying a MV attribute in which you need to populate the DN of the CSEntry.
 3. MoveObjectDeprovisionOption: _Name _and _NewContainer_
