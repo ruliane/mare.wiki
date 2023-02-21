@@ -97,15 +97,31 @@ Custom filtering is achieved with the `FilterForDisconnectionRule` tag. It conta
 ## Attributes
 Custom actions can be specified when a an object is disconnected.
 `DeprovisionRule` has two attributes:
-* `Name`
-* `Action`: _Disconnect_, _Delete_ or _ExplicitDisconnect_.
+* `Name`: The name of the deprovision rule.
+* `Action`: _Disconnect_, _Delete_ or _ExplicitDisconnect_. This specifies the final action. Defaults to _Disconnect_.
 
 ## Child nodes
-* One or more Option.
+A `DeprovisionRule` contains one or more `Option`. Each `Option` defines an action taken when deprovisionning.
 The options can be of three xsi:type:
-1. SetAttributeDeprovisionOption: _Name_, _Attribute_, _Message_
-2. FlowRuleDeprovisionOption: _Name_, and a mandatory _MVAttributeContainingDN_ specifying a MV attribute in which you need to populate the DN of the CSEntry.
-3. MoveObjectDeprovisionOption: _Name _and _NewContainer_
+
+1. `SetAttributeDeprovisionOption`:
+Use this option to push a custom attribute when deprovisionning.
+
+* _Name_ : The name of the option. Not really useful.
+* _Attribute_ : The attribute you want to write to.
+* _Message_ : The value you want to push.
+
+2. `FlowRuleDeprovisionOption`:
+Use this option to trigger a FlowRule.
+To use this option, you must first import in a metaverse attribute the Distinguished Name of the Connector Space object.
+
+* _Name_: The name of the FlowRule you want to trigger.
+* _MVAttributeContainingDN_: The Metaverse attribute in which you have populated the DN of the CSEntry. This is mandatory.
+
+3. `MoveObjectDeprovisionOption`:
+Use this option to move an object to a specific container. This is often used to move AD objects in a "Recycle Bin" OU.
+* _Name_: Name of the option. Not really useful.
+* _NewContainer_: The container you want to move objects to.
 
 ## Example
 ```xml
