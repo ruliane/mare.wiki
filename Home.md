@@ -49,21 +49,21 @@ If FromOtherConnector is not specified, the value is read from the current synch
 A value is included only if a connector is present in the specified Connector Space. In the following example, the _description_ attribute will contain the list of CS the MVEntry is originating from.
 ```xml
 <ManagementAgent Name="CorporateDirectory">
-	<FlowRule xsi:type="FlowRule" Name="FR_description" Direction="Import">
+	<FlowRule xsi:type="FlowRule" Name="FR_descriptions" Direction="Import">
 		<SourceExpression>
 			<Source xsi:type="Constant" Value="Account present in Corporate directory" />
 			<Source xsi:type="Constant" Value="Account present in Legacy directory" FromOtherConnector="LegacyDirectory" />
 		</SourceExpression>
-		<Target Name="description" ActionOnNullSource="Delete" />
+		<Target Name="descriptions" ActionOnNullSource="Delete" />
 	</FlowRule>
 </ManagementAgent>
 <ManagementAgent Name="LegacyDirectory">
-	<FlowRule xsi:type="FlowRule" Name="FR_description" Direction="Import">
+	<FlowRule xsi:type="FlowRule" Name="FR_descriptions" Direction="Import">
 		<SourceExpression>
 			<Source xsi:type="Constant" Value="Account present in Corporate directory" FromOtherConnector="CorporateDirectory" />
 			<Source xsi:type="Constant" Value="Account present in Legacy directory" />
 		</SourceExpression>
-		<Target Name="proxyAddresses" ActionOnNullSource="Delete" />
+		<Target Name="descriptions" ActionOnNullSource="Delete" />
 	</FlowRule>
 </ManagementAgent>
 ```
