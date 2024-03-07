@@ -12,7 +12,7 @@ This fork implements the following improvements:
 - Support for multi-valued target attributes
 - Custom deprovisionning
 - Custom filtering (based on conditions, similarly to Transforms)
-- New "Transforms": PrefixSuffix
+- New "Transforms": PrefixSuffix, MultiValueAnd and MultiValueOr
 - New "Conditions": IsBitSetCondition and IsBitNotSetCondition
 
 
@@ -160,6 +160,28 @@ Add a static string at the beginning and/or at the end of the attribute.
 			</Source>
 		</SourceExpression>
 		<Target Name="distinguishedName" ActionOnNullSource="None" />
+	</FlowRule>
+</ManagementAgent>
+```
+
+## MultiValueOr and MultiValueAnd
+Use one of these transforms to compute a binary AND or a binary OR between several boolean values.
+Currently, these transforms can only be used on a Target.
+Only valued attributes are operated (ie. empty values are equivalent to be False/0).
+### Example
+You want to activate one's account only after he completed two surveys:
+```
+<ManagementAgent Name="HRDB" >
+	<FlowRule xsi:type="FlowRule" Name="FR_AccountEnabled" Direction="Export">
+		<SourceExpression>
+			<Source xsi:type="Attribute" Name="UserHasCompletedSecuritySurvey" />
+			<Source xsi:type="Attribute" Name="UserHasCompletedHRSurvey" />
+		</SourceExpression>
+		<Target Name="AccountEnabled" ActionOnNullSource="SetDefault" DefaultValue="False">
+			<Transforms>
+				<Transform xsi:type="MultiValueAnd" />
+			</Transforms>
+		</Target>
 	</FlowRule>
 </ManagementAgent>
 ```
